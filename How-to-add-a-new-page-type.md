@@ -19,7 +19,7 @@ Update the ```index```, ```show```, ```new```, and ```edit``` functions to use t
 
 Since shared templates are used, the corresponding ones in the views folder for that type may be deleted.
 
-```Relater.rb```
+**Relater.rb**
 
 Add the new type to the hash.
 ```ruby
