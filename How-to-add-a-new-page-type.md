@@ -5,7 +5,7 @@ For example, after running: ```rails g scaffold Encounter name:string descriptio
 
 **(type)_controller.rb**
 
-```include``` the Relater concern and add a ```before_action``` to set ```@related``` after the before action setting the ```@type``` instance variable. 
+```include``` the ```Relater``` concern and add a ```before_action``` to set ```@related``` after the before action setting the ```@type``` instance variable. 
 ```ruby
 class EncountersController < ApplicationController
   include Relater
