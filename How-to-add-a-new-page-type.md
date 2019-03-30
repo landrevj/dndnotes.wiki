@@ -5,9 +5,33 @@ For example, after running: ```rails g scaffold Encounter name:string descriptio
 
 **(type)_controller.rb**
 
-This needs to be updated such that it uses the shared templates in the ```index```, ```show```, ```new```, and ```edit``` functions and builds a link on create when the correct params are present. It will also need to have the referrer params added to the list of trusted params and a function which sets the related instance variables. ```load_and_authorize_resource``` with CanCanCan.
+```include``` the Relater concern and add a ```before_action``` to set ```@related``` after the before action setting the ```@type``` instance variable. 
+```ruby
+class EncountersController < ApplicationController
+  include Relater
+  before_action :set_encounter, only: [:show, :edit, :update, :destroy]
+  before_action -> { set_related(@encounter) }, only: [:show, :edit]
+  load_and_authorize_resource
+  ...
+end
+```
+Update the ```index```, ```show```, ```new```, and ```edit``` functions to use the shared templates and build a link on create when the correct params are present. It will also need to have the referrer params added to the list of trusted params and a function which sets the related instance variables. ```load_and_authorize_resource``` with CanCanCan. 
 
 Since shared templates are used, the corresponding ones in the views folder for that type may be deleted.
+
+```Relater.rb```
+
+Add the new type to the hash.
+```ruby
+def set_related(object)
+  @related = {campaigns: object.related('campaigns'),
+              locations: object.related('locations'),
+              quests: object.related('quests'),
+              notes: object.related('notes'),
+              groups: object.related('groups'),
+              encounters: object.related('encounters')}
+end
+```
 
 **(type).rb**
 
@@ -72,9 +96,6 @@ Render the ```related_list_card``` partial in one of these.
                                          referrer_id: referrer_id, referrer_type: referrer_type, show_unlink: show_unlink %>
 <% end %>
 ```
-
-**show.html.erb** and **edit.html.erb**
-Update the
 
 **home.html.erb**
 
